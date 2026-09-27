@@ -54,3 +54,56 @@ export const projects = [
     link: "https://miyaabi.vercel.app/",
   }
 ];
+
+// Capabilities — mirrored from Rêvera Studio (05–08), the ones handled personally.
+export type Capability = {
+  id: string;
+  title: string;
+  summary: string;
+  detail: string;
+  deliverables: string[];
+  image: string;
+};
+
+export const capabilities: Capability[] = [
+  {
+    id: "web",
+    title: "Web Development",
+    summary: "Fast, polished websites and web apps.",
+    detail:
+      "I design and build performance-first websites and web apps with Next.js and React — accessible, animated, and easy to manage after launch.",
+    deliverables: ["Design", "Next.js", "CMS", "Performance"],
+    image:
+      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    id: "mobile",
+    title: "Mobile Apps",
+    summary: "Apps people keep on their home screen.",
+    detail:
+      "I design and develop native-feeling iOS and Android apps with React Native, taking them from first sketch to store launch.",
+    deliverables: ["Product Design", "iOS", "Android", "Prototyping"],
+    image:
+      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    id: "ai",
+    title: "AI Automation",
+    summary: "Intelligence built into everyday workflows.",
+    detail:
+      "I build custom AI features and automations that cut out repetitive work — from content pipelines to personalised user experiences.",
+    deliverables: ["Strategy", "Integration", "Agents", "Ops"],
+    image:
+      "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    id: "strategy",
+    title: "Creative Strategy",
+    summary: "The thinking behind every build.",
+    detail:
+      "I shape positioning, product direction and launch plans so every screen and every line of code serves a clear goal.",
+    deliverables: ["Positioning", "Narrative", "Naming", "GTM"],
+    image:
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80",
+  },
+];

@@ -109,7 +109,7 @@ export default function About() {
             </div>
 
             <div>
-              <p className="font-sans text-sm uppercase tracking-[0.2em] mb-6 opacity-50 font-bold">Stack & Capabilities</p>
+              <p className="font-sans text-sm uppercase tracking-[0.2em] mb-6 opacity-50 font-bold">Stack</p>
               <div className="flex flex-wrap gap-3">
                 {stack.map((item) => (
                   <div 

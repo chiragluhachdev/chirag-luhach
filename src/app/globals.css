@@ -5,6 +5,13 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
   --font-display: var(--font-syne);
+  /* Rêvera Studio tokens, used by the Capabilities section */
+  --font-editorial: var(--font-playfair), serif;
+  --color-canvas: #fafaf8;
+  --color-ink: #0a0a0a;
+  --color-stone: #6b6862;
+  --color-accent: #b4472e;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
@@ -53,4 +60,10 @@ html.lenis, html.lenis body {
 
 .text-reveal-mask {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+/* Line-mask reveal helper (used with framer-motion AnimatedHeading) */
+.mask-line {
+  display: block;
+  overflow: hidden;
 }
