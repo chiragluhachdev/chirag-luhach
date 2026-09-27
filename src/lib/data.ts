@@ -1,12 +1,12 @@
 export const projects = [
   {
-    id: "indian-sacred-roots",
-    title: "Indian Sacred\nRoots",
-    description: "A comprehensive digital platform dedicated to the spiritual heritage and temples of India.",
+    id: "churro-academy",
+    title: "Churro\nAcademy",
+    description: "An online baking academy turning a passion for desserts into real skills through expert-led, certified courses.",
     year: "2026",
-    tech: ["Web Dev", "UI/UX", "Database"],
-    image: "/images/projects/templex.png",
-    link: "https://www.indiansacredroots.com/",
+    tech: ["UI/UX", "Web Dev", "Course Platform"],
+    image: "/images/projects/churrosz.png",
+    link: "https://www.churroacademyglobal.com/",
   },
   {
     id: "ark-kidoid",
@@ -16,6 +16,15 @@ export const projects = [
     tech: ["Product Design", "UI/UX", "App Dev", "Web Dev"],
     image: "/images/projects/mkpx.png",
     link: "https://www.mastikipaathshaala.org/",
+  },
+  {
+    id: "indian-sacred-roots",
+    title: "Indian Sacred\nRoots",
+    description: "A comprehensive digital platform dedicated to the spiritual heritage and temples of India.",
+    year: "2026",
+    tech: ["Web Dev", "UI/UX", "Database"],
+    image: "/images/projects/templex.png",
+    link: "https://www.indiansacredroots.com/",
   },
   {
     id: "mr-bites",
@@ -43,14 +52,5 @@ export const projects = [
     tech: ["Brand Identity", "E-Commerce", "UI/UX"],
     image: "/images/projects/miyaabix2.png",
     link: "https://miyaabi.vercel.app/",
-  },
-  {
-    id: "geoenergys",
-    title: "GeoEnergys",
-    description: "An interactive energy intelligence platform that turns global energy trade into explorable data.",
-    year: "2026",
-    tech: ["Data Viz", "Frontend", "UI/UX"],
-    image: "/images/projects/GeoEnergys.png",
-    link: "https://geo-energys.vercel.app/",
   }
 ];
