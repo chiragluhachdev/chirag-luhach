@@ -1,59 +1,114 @@
-export const projects = [
+export type Project = {
+  id: string;
+  title: string;
+  description: string;
+  year: string;
+  tech: string[];
+  image: string;
+  link: string;
+  /** Hover glow colour for the card. */
+  accent: string;
+  /** Short label shown above the title. */
+  kind: string;
+};
+
+/** All work, in display order. Evowell first, Chicken Hut last. */
+export const projects: Project[] = [
+  {
+    id: "evowell",
+    title: "Evowell Nutrition",
+    kind: "Health-tech platform",
+    description:
+      "Nutrition coaching built on Indian home food: AI drafts a personal diet and workout plan in seconds, a real coach reviews it, and clients follow it from their own dashboard.",
+    year: "2026",
+    tech: ["Product Design", "Full-stack", "AI", "Razorpay"],
+    image: "/images/projects/evowell.jpg",
+    link: "https://www.evowellnutrition.com",
+    accent: "#22c55e",
+  },
   {
     id: "churro-academy",
-    title: "Churro\nAcademy",
-    description: "An online baking academy turning a passion for desserts into real skills through expert-led, certified courses.",
+    title: "Churro Academy",
+    kind: "Course platform",
+    description:
+      "An online baking academy turning a passion for desserts into real skills through expert-led, certified courses.",
     year: "2026",
     tech: ["UI/UX", "Web Dev", "Course Platform"],
     image: "/images/projects/churrosz.png",
     link: "https://www.churroacademyglobal.com/",
+    accent: "#e8a33d",
   },
   {
     id: "ark-kidoid",
     title: "ARK Kidoid | MKP",
-    description: "A dedicated application and website built for Masti Ki Paathshaala, teaching new skills in a joyful environment.",
+    kind: "App + website",
+    description:
+      "A dedicated app and website for Masti Ki Paathshaala, teaching new skills to kids and adults in a joyful environment.",
     year: "2026",
-    tech: ["Product Design", "UI/UX", "App Dev", "Web Dev"],
+    tech: ["Product Design", "App Dev", "Web Dev"],
     image: "/images/projects/mkpx.png",
     link: "https://www.mastikipaathshaala.org/",
+    accent: "#ff6a2b",
   },
   {
     id: "indian-sacred-roots",
-    title: "Indian Sacred\nRoots",
-    description: "A comprehensive digital platform dedicated to the spiritual heritage and temples of India.",
+    title: "Indian Sacred Roots",
+    kind: "Heritage platform",
+    description:
+      "A digital home for the spiritual heritage and temples of India, with a searchable database behind it.",
     year: "2026",
     tech: ["Web Dev", "UI/UX", "Database"],
     image: "/images/projects/templex.png",
     link: "https://www.indiansacredroots.com/",
+    accent: "#d4a24c",
   },
   {
     id: "mr-bites",
     title: "MR BITES",
-    description: "Campus food ordering platform redefining student dining experiences and eliminating wait times.",
+    kind: "Campus food app",
+    description:
+      "Campus food ordering that ends the queue: students order ahead and pick up when it's ready.",
     year: "2026",
     tech: ["Product Strategy", "UI/UX", "Mobile App"],
     image: "/images/projects/mrbitesx.png",
     link: "https://www.mrbites.in/",
+    accent: "#ef4444",
   },
   {
     id: "presnag",
     title: "PreSnag",
-    description: "Restaurant SaaS ordering platform reimagining digital ordering and order management.",
+    kind: "Restaurant SaaS",
+    description:
+      "A restaurant SaaS that reimagines digital ordering and order management for busy kitchens.",
     year: "2026",
     tech: ["Product Design", "Web Dev", "Backend"],
     image: "/images/projects/presnag2.png",
     link: "https://presnag.com",
+    accent: "#8b5cf6",
   },
   {
-    id: "miyaabi",
-    title: "Miyaabi",
-    description: "A modern fashion commerce platform for a contemporary clothing brand with immersive storytelling.",
+    id: "chicken-hut",
+    title: "Chicken Hut",
+    kind: "Ordering + shop admin",
+    description:
+      "Online ordering for a meat counter and tandoor restaurant: today's per-kg rates, a 180+ dish menu with portions and options, Razorpay checkout, and an admin that runs orders and prints GST bills.",
     year: "2026",
-    tech: ["Brand Identity", "E-Commerce", "UI/UX"],
-    image: "/images/projects/miyaabix2.png",
-    link: "https://miyaabi.vercel.app/",
-  }
+    tech: ["Web App", "Razorpay", "Admin Dashboard"],
+    image: "/images/projects/chickenhut.jpg",
+    link: "https://www.chickenhut.shop",
+    accent: "#f2c230",
+  },
 ];
+
+export const socials = [
+  { name: "Email", url: "mailto:chiragluhach.dev@gmail.com" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/chirag-luhach" },
+  { name: "GitHub", url: "https://github.com/chiragluhach-droid" },
+  { name: "Instagram", url: "https://www.instagram.com/_.chirag011/" },
+];
+
+export const email = "chiragluhach.dev@gmail.com";
+export const resume = "/chirag-luhach-resume.pdf";
 
 // Capabilities — mirrored from Rêvera Studio (05–08), the ones handled personally.
 export type Capability = {

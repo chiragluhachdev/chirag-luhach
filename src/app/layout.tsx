@@ -3,6 +3,8 @@ import { Inter, Playfair_Display, Syne } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/ui/CustomCursor";
+import ScrollProgress from "@/components/ui/ScrollProgress";
+import Nav from "@/components/sections/Nav";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -22,8 +24,14 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "Chirag Luhach | Creative Developer",
-  description: "Cinematic personal portfolio of Chirag Luhach - Creative Developer & Product Builder.",
+  title: "Chirag Luhach | Creative Developer & Product Builder",
+  description:
+    "Portfolio of Chirag Luhach — I design, build and ship digital products: Evowell Nutrition, Chicken Hut, PreSnag, MR BITES and more.",
+  openGraph: {
+    title: "Chirag Luhach | Creative Developer & Product Builder",
+    description: "I design, build and ship digital products — from first sketch to live launch.",
+    images: ["/images/projects/evowell.jpg"],
+  },
 };
 
 export default function RootLayout({
@@ -32,9 +40,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${syne.variable} ${playfair.variable} antialiased overflow-x-hidden`}>
-      <body className="bg-black text-white font-sans selection:bg-white selection:text-black overflow-x-hidden">
+    <html lang="en" className={`${inter.variable} ${syne.variable} ${playfair.variable} antialiased overflow-x-clip`}>
+      <body className="bg-black text-white font-sans selection:bg-white selection:text-black overflow-x-clip">
         <CustomCursor />
+        <ScrollProgress />
+        <Nav />
+        <div className="grain" aria-hidden />
         <SmoothScroll>
           {children}
         </SmoothScroll>

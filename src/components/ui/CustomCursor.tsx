@@ -1,53 +1,85 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
+/**
+ * Dot + trailing ring. The ring grows over links/buttons, and shows a word
+ * over anything with data-cursor="Word" (e.g. project cards show "Visit").
+ * Uses event delegation, so elements rendered later work too.
+ */
 export default function CustomCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const [label, setLabel] = useState("");
 
   useEffect(() => {
-    const cursor = cursorRef.current;
-    if (!cursor) return;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!fine) return;
+    document.documentElement.classList.add("has-cursor");
 
-    // Follow mouse
-    const onMouseMove = (e: MouseEvent) => {
-      gsap.to(cursor, {
-        x: e.clientX,
-        y: e.clientY,
-        duration: 0.2,
-        ease: "power2.out"
-      });
+    const dot = dotRef.current!;
+    const ring = ringRef.current!;
+    gsap.set([dot, ring], { xPercent: -50, yPercent: -50, x: -100, y: -100 });
+    const dx = gsap.quickTo(dot, "x", { duration: 0.08, ease: "power3" });
+    const dy = gsap.quickTo(dot, "y", { duration: 0.08, ease: "power3" });
+    const rx = gsap.quickTo(ring, "x", { duration: 0.45, ease: "power3" });
+    const ry = gsap.quickTo(ring, "y", { duration: 0.45, ease: "power3" });
+
+    let current: Element | null = null;
+    const move = (e: PointerEvent) => {
+      dx(e.clientX);
+      dy(e.clientY);
+      rx(e.clientX);
+      ry(e.clientY);
     };
-
-    // Add hover effects for links/buttons
-    const addHoverEffects = () => {
-      const interactiveElements = document.querySelectorAll("a, button, .cursor-hover");
-      
-      interactiveElements.forEach((el) => {
-        el.addEventListener("mouseenter", () => {
-          gsap.to(cursor, { scale: 2.5, backgroundColor: "rgba(255, 255, 255, 0.1)", mixBlendMode: "difference", duration: 0.3 });
-        });
-        el.addEventListener("mouseleave", () => {
-          gsap.to(cursor, { scale: 1, backgroundColor: "rgba(255, 255, 255, 1)", mixBlendMode: "difference", duration: 0.3 });
-        });
+    const over = (e: PointerEvent) => {
+      const t = e.target as Element | null;
+      const target = t?.closest?.("[data-cursor], a, button, [role=tab], .cursor-hover") ?? null;
+      if (target === current) return;
+      current = target;
+      const word = target?.getAttribute("data-cursor") ?? "";
+      setLabel(word);
+      gsap.to(ring, {
+        width: word ? 96 : target ? 56 : 36,
+        height: word ? 96 : target ? 56 : 36,
+        backgroundColor: word ? "rgba(255,255,255,1)" : "rgba(255,255,255,0)",
+        duration: 0.35,
+        ease: "power3.out",
       });
+      gsap.to(dot, { scale: target ? 0 : 1, duration: 0.25 });
     };
+    const leave = () => gsap.to([dot, ring], { opacity: 0, duration: 0.2 });
+    const enter = () => gsap.to([dot, ring], { opacity: 1, duration: 0.2 });
+    const down = () => gsap.to(ring, { scale: 0.8, duration: 0.15 });
+    const up = () => gsap.to(ring, { scale: 1, duration: 0.3 });
 
-    window.addEventListener("mousemove", onMouseMove);
-    
-    // Slight delay to allow DOM to render before attaching listeners
-    setTimeout(addHoverEffects, 1000);
-
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerover", over);
+    document.addEventListener("pointerleave", leave);
+    document.addEventListener("pointerenter", enter);
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
     return () => {
-      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerover", over);
+      document.removeEventListener("pointerleave", leave);
+      document.removeEventListener("pointerenter", enter);
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      document.documentElement.classList.remove("has-cursor");
     };
   }, []);
 
   return (
-    <div 
-      ref={cursorRef} 
-      className="fixed top-0 left-0 w-4 h-4 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference -translate-x-1/2 -translate-y-1/2 hidden md:block"
-    ></div>
+    <div className="cursor-layer" aria-hidden>
+      <div
+        ref={ringRef}
+        className={`pointer-events-none fixed left-0 top-0 z-[9999] flex h-9 w-9 items-center justify-center rounded-full border border-white ${label ? "" : "mix-blend-difference"}`}
+      >
+        <span className="font-display text-[11px] font-bold uppercase tracking-widest text-black">{label}</span>
+      </div>
+      <div ref={dotRef} className="pointer-events-none fixed left-0 top-0 z-[9999] h-1.5 w-1.5 rounded-full bg-white mix-blend-difference" />
+    </div>
   );
 }

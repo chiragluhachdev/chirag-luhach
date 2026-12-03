@@ -75,7 +75,7 @@ export default function Statement() {
         ref={textRef}
         className="font-display text-[8vw] md:text-[6vw] uppercase leading-none font-bold text-center tracking-tighter"
       >
-        I Build Things<br />That Move.
+        I Build Things<br />That <span className="text-red-600">Move.</span>
       </h2>
     </section>
   );
