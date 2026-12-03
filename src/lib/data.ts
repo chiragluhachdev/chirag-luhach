@@ -12,7 +12,7 @@ export type Project = {
   kind: string;
 };
 
-/** All work, in display order. Evowell first, Chicken Hut last. */
+/** All work, in display order. */
 export const projects: Project[] = [
   {
     id: "evowell",
@@ -23,24 +23,24 @@ export const projects: Project[] = [
     year: "2026",
     tech: ["Product Design", "Full-stack", "AI", "Razorpay"],
     image: "/images/projects/evowell.jpg",
-    link: "https://www.evowellnutrition.com",
+    link: "https://www.evowellnutrition.com/",
     accent: "#22c55e",
   },
   {
-    id: "churro-academy",
-    title: "Churro Academy",
-    kind: "Course platform",
+    id: "pradanam-sutra",
+    title: "Pradanam Sutra",
+    kind: "Food-donation platform",
     description:
-      "An online baking academy turning a passion for desserts into real skills through expert-led, certified courses.",
+      "A shared plate, not a donation box. Diners scan the code on their table and pay half a dish's price, the restaurant pays the other half, and the meal goes to an NGO — tracked live from confirmed to cooked, handed over and counted on arrival.",
     year: "2026",
-    tech: ["UI/UX", "Web Dev", "Course Platform"],
-    image: "/images/projects/churrosz.png",
-    link: "https://www.churroacademyglobal.com/",
-    accent: "#e8a33d",
+    tech: ["Product Design", "Web App", "Donation Tracking"],
+    image: "/images/projects/pradanamsutra.jpg",
+    link: "http://pradanamsutra.org/",
+    accent: "#3b8fd4",
   },
   {
     id: "ark-kidoid",
-    title: "ARK Kidoid | MKP",
+    title: "Masti Ki Paathshaala",
     kind: "App + website",
     description:
       "A dedicated app and website for Masti Ki Paathshaala, teaching new skills to kids and adults in a joyful environment.",
@@ -51,42 +51,6 @@ export const projects: Project[] = [
     accent: "#ff6a2b",
   },
   {
-    id: "indian-sacred-roots",
-    title: "Indian Sacred Roots",
-    kind: "Heritage platform",
-    description:
-      "A digital home for the spiritual heritage and temples of India, with a searchable database behind it.",
-    year: "2026",
-    tech: ["Web Dev", "UI/UX", "Database"],
-    image: "/images/projects/templex.png",
-    link: "https://www.indiansacredroots.com/",
-    accent: "#d4a24c",
-  },
-  {
-    id: "mr-bites",
-    title: "MR BITES",
-    kind: "Campus food app",
-    description:
-      "Campus food ordering that ends the queue: students order ahead and pick up when it's ready.",
-    year: "2026",
-    tech: ["Product Strategy", "UI/UX", "Mobile App"],
-    image: "/images/projects/mrbitesx.png",
-    link: "https://www.mrbites.in/",
-    accent: "#ef4444",
-  },
-  {
-    id: "presnag",
-    title: "PreSnag",
-    kind: "Restaurant SaaS",
-    description:
-      "A restaurant SaaS that reimagines digital ordering and order management for busy kitchens.",
-    year: "2026",
-    tech: ["Product Design", "Web Dev", "Backend"],
-    image: "/images/projects/presnag2.png",
-    link: "https://presnag.com",
-    accent: "#8b5cf6",
-  },
-  {
     id: "chicken-hut",
     title: "Chicken Hut",
     kind: "Ordering + shop admin",
@@ -95,8 +59,32 @@ export const projects: Project[] = [
     year: "2026",
     tech: ["Web App", "Razorpay", "Admin Dashboard"],
     image: "/images/projects/chickenhut.jpg",
-    link: "https://www.chickenhut.shop",
+    link: "https://chickenhut.shop/",
     accent: "#f2c230",
+  },
+  {
+    id: "churro-academy",
+    title: "Churro Academy Global",
+    kind: "Course platform",
+    description:
+      "An online baking academy turning a passion for desserts into real skills through expert-led, certified courses.",
+    year: "2026",
+    tech: ["UI/UX", "Web Dev", "Course Platform"],
+    image: "/images/projects/churrosz.png",
+    link: "https://churroacademyglobal.com/",
+    accent: "#e8a33d",
+  },
+  {
+    id: "mr-bites",
+    title: "MR BITES",
+    kind: "Mobile application",
+    description:
+      "Campus food ordering that ends the queue: students order ahead and pick up when it's ready.",
+    year: "2026",
+    tech: ["Product Strategy", "UI/UX", "Mobile App"],
+    image: "/images/projects/mrbitesx.png",
+    link: "https://mrbites.in/",
+    accent: "#ef4444",
   },
 ];
 

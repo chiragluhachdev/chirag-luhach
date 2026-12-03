@@ -26,7 +26,7 @@ const syne = Syne({
 export const metadata: Metadata = {
   title: "Chirag Luhach | Creative Developer & Product Builder",
   description:
-    "Portfolio of Chirag Luhach — I design, build and ship digital products: Evowell Nutrition, Chicken Hut, PreSnag, MR BITES and more.",
+    "Portfolio of Chirag Luhach — I design, build and ship digital products: Evowell Nutrition, Pradanam Sutra, Masti Ki Paathshaala, Chicken Hut and more.",
   openGraph: {
     title: "Chirag Luhach | Creative Developer & Product Builder",
     description: "I design, build and ship digital products — from first sketch to live launch.",
